@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: linear-gradient(-45deg, #ff4d88, #ff9ec4, #ff0066, #ff66a3);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    height: 100vh;
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    margin-top: 120px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 32px;
+    color: white;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: white;
+    color: #ff0066;
+    font-weight: bold;
+}
+
+#noBtn {
+    background-color: black;
+    color: white;
+    position: absolute;
+}
+
+#loveMessage {
+    display: none;
+    font-size: 24px;
+    color: white;
+    margin-top: 40px;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😅</button>
+
+    <div id="loveMessage">
+        💘 I KNEW IT!!  
+        <br><br>
+        You are the most beautiful part of my life 🌹  
+        I promise to make you smile every single day ❤️✨
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const loveMessage = document.getElementById("loveMessage");
+
+let yesSize = 20;
+let noSize = 20;
+
+// زرار No يهرب ويصغر
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 4;
+    noSize -= 1;
+
+    yesBtn.style.fontSize = yesSize + "px";
+    noBtn.style.fontSize = noSize + "px";
+});
+
+// لما تضغط Yes
+yesBtn.addEventListener("click", function() {
+    loveMessage.style.display = "block";
+
+    for(let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        heart.style.fontSize = (20 + Math
